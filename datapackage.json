@@ -1,0 +1,84 @@
+{
+  "name": "us-market-returns",
+  "title": "US Stock Market Returns, Monthly, since 1926",
+  "description": "Monthly total return of the US stock market from July 1926 to the latest month: all NYSE, AMEX and NASDAQ stocks, value-weighted, dividends included. Also the 1-month Treasury bill rate and the Fama/French size (SMB) and value (HML) factors. From the Kenneth French Data Library, built from CRSP.",
+  "homepage": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+  "collection": "economic-data",
+  "profile": "data-package",
+  "keywords": [
+    "stock market",
+    "equity returns",
+    "US",
+    "Fama French",
+    "CRSP",
+    "risk-free rate",
+    "finance"
+  ],
+  "sources": [
+    {
+      "title": "Kenneth R. French Data Library: Fama/French 3 Factors (monthly)",
+      "path": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip"
+    }
+  ],
+  "licenses": [
+    {
+      "name": "other-at",
+      "title": "Copyright Eugene F. Fama and Kenneth R. French. Published openly with no terms of use; please cite the Kenneth R. French Data Library. The series are computed from CRSP data.",
+      "path": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
+    }
+  ],
+  "resources": [
+    {
+      "name": "us-market-returns-monthly",
+      "path": "data/us-market-returns-monthly.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "profile": "tabular-data-resource",
+      "description": "One row per month. All returns and rates are in percent for that month.",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "yearmonth",
+            "description": "Calendar month (YYYY-MM)."
+          },
+          {
+            "name": "market_return",
+            "type": "number",
+            "description": "Total return of the US stock market in the month, in percent: value-weighted return of all CRSP firms on NYSE, AMEX and NASDAQ, dividends included. Equals market_excess_return + risk_free_rate."
+          },
+          {
+            "name": "market_excess_return",
+            "type": "number",
+            "description": "Market return minus the risk-free rate, in percent (Fama/French Mkt-RF)."
+          },
+          {
+            "name": "risk_free_rate",
+            "type": "number",
+            "description": "One-month Treasury bill return, in percent (Fama/French RF). Ibbotson Associates until May 2024, ICE BofA US 1-Month Treasury Bill Index after."
+          },
+          {
+            "name": "smb",
+            "type": "number",
+            "description": "Size factor, small minus big, in percent (Fama/French SMB)."
+          },
+          {
+            "name": "hml",
+            "type": "number",
+            "description": "Value factor, high minus low book-to-market, in percent (Fama/French HML)."
+          }
+        ],
+        "primaryKey": [
+          "month"
+        ]
+      },
+      "count_of_rows": 1203
+    }
+  ],
+  "temporal": {
+    "start": "1926-07",
+    "end": "2026-09"
+  },
+  "crsp_vintage": "2026-09"
+}
