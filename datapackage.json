@@ -1,17 +1,26 @@
 {
   "name": "us-market-returns",
-  "title": "US Stock Market Returns, Monthly, since 1926",
-  "description": "Monthly total return of the US stock market from July 1926 to the latest month: all NYSE, AMEX and NASDAQ stocks, value-weighted, dividends included. Also the 1-month Treasury bill rate and the Fama/French size (SMB) and value (HML) factors. From the Kenneth French Data Library, built from CRSP.",
+  "title": "US Stock Market Historical Returns, Monthly since 1926 (Total Return, Fama-French)",
+  "description": "Monthly total return of the whole US stock market from July 1926 to the latest month, dividends included, with the growth of $1 invested in 1926 and an annual table. Over the full period the market returned about 10% a year. The market return is the value-weighted return of US common stocks listed on the NYSE, AMEX and NASDAQ (CRSP data). Also includes the one-month Treasury bill rate, the equity premium (market minus T-bills), and the Fama/French size (SMB) and value (HML) factors. Source: Kenneth R. French Data Library.",
   "homepage": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
   "collection": "economic-data",
   "profile": "data-package",
   "keywords": [
     "stock market",
+    "historical stock returns",
+    "total return",
+    "monthly returns",
+    "annual returns",
     "equity returns",
-    "US",
-    "Fama French",
-    "CRSP",
+    "equity premium",
+    "market risk premium",
+    "Fama-French factors",
+    "SMB",
+    "HML",
+    "T-bill",
     "risk-free rate",
+    "CRSP",
+    "US",
     "finance"
   ],
   "sources": [
@@ -22,8 +31,8 @@
   ],
   "licenses": [
     {
-      "name": "other-at",
-      "title": "Copyright Eugene F. Fama and Kenneth R. French. Published openly with no terms of use; please cite the Kenneth R. French Data Library. The series are computed from CRSP data.",
+      "name": "other",
+      "title": "No licence stated. Copyright Eugene F. Fama and Kenneth R. French; published openly by the Kenneth R. French Data Library. Please cite the library.",
       "path": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html"
     }
   ],
@@ -35,7 +44,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "profile": "tabular-data-resource",
-      "description": "One row per month. All returns and rates are in percent for that month.",
+      "description": "One row per month. Returns and rates are in percent for that month (1.5 means 1.5%).",
       "schema": {
         "fields": [
           {
@@ -46,17 +55,69 @@
           {
             "name": "market_return",
             "type": "number",
-            "description": "Total return of the US stock market in the month, in percent: value-weighted return of all CRSP firms on NYSE, AMEX and NASDAQ, dividends included. Equals market_excess_return + risk_free_rate."
+            "description": "Total return of the US stock market in the month, in percent, dividends included: value-weighted return of CRSP common stocks of US-incorporated firms listed on the NYSE, AMEX or NASDAQ. Equals market_excess_return + risk_free_rate."
           },
           {
             "name": "market_excess_return",
             "type": "number",
-            "description": "Market return minus the risk-free rate, in percent (Fama/French Mkt-RF)."
+            "description": "Market return minus the one-month T-bill rate, in percent (Fama/French Mkt-RF). The monthly equity premium."
           },
           {
             "name": "risk_free_rate",
             "type": "number",
-            "description": "One-month Treasury bill return, in percent (Fama/French RF). Ibbotson Associates until May 2024, ICE BofA US 1-Month Treasury Bill Index after."
+            "description": "One-month Treasury bill return in the month, in percent (Fama/French RF). Ibbotson Associates until May 2024, ICE BofA US 1-Month Treasury Bill Index from June 2024."
+          },
+          {
+            "name": "smb",
+            "type": "number",
+            "description": "Size factor, small minus big, in percent (Fama/French SMB)."
+          },
+          {
+            "name": "hml",
+            "type": "number",
+            "description": "Value factor, high minus low book-to-market, in percent (Fama/French HML)."
+          },
+          {
+            "name": "growth_of_1",
+            "type": "number",
+            "description": "Value at the end of the month of $1 invested in the market at the start of July 1926, with dividends reinvested (compounded market_return). Rounded to 4 decimals."
+          }
+        ],
+        "primaryKey": [
+          "month"
+        ]
+      },
+      "count_of_rows": 1203
+    },
+    {
+      "name": "us-market-returns-annual",
+      "path": "data/us-market-returns-annual.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "profile": "tabular-data-resource",
+      "description": "One row per calendar year (January to December) from 1927, as published by the source: monthly returns compounded over the year. Returns and rates are in percent for that year.",
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "market_return",
+            "type": "number",
+            "description": "Total return of the US stock market over the calendar year, in percent, dividends included (same market as the monthly file). Equals market_excess_return + risk_free_rate."
+          },
+          {
+            "name": "market_excess_return",
+            "type": "number",
+            "description": "Market return minus the T-bill return over the calendar year, in percent (Fama/French Mkt-RF). The annual equity premium."
+          },
+          {
+            "name": "risk_free_rate",
+            "type": "number",
+            "description": "One-month Treasury bill returns compounded over the calendar year, in percent (Fama/French RF)."
           },
           {
             "name": "smb",
@@ -70,15 +131,63 @@
           }
         ],
         "primaryKey": [
-          "month"
+          "year"
         ]
       },
-      "count_of_rows": 1203
+      "count_of_rows": 99
     }
   ],
   "temporal": {
     "start": "1926-07",
     "end": "2026-09"
   },
-  "crsp_vintage": "2026-09"
+  "crsp_vintage": "2026-09",
+  "related": [
+    {
+      "title": "S&P 500 Index Data including Dividend, Earnings and P/E Ratio",
+      "path": "/core/s-and-p-500",
+      "publisher": "core",
+      "formats": [
+        "CSV",
+        "JSON"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "name": "growth-of-1-dollar",
+      "title": "Growth of $1 invested in the US stock market since 1926",
+      "description": "Value of $1 invested in the whole US stock market at the start of July 1926, with dividends reinvested, before inflation and costs. Log scale: a straight line means a steady rate of return. The 1929–32 crash, 1973–74, 2000–02 and 2008 show as dips.",
+      "resources": [
+        "us-market-returns-monthly"
+      ],
+      "specType": "plot",
+      "spec": {
+        "dateFields": [
+          "month"
+        ],
+        "height": 420,
+        "marginLeft": 70,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "label": "Value of $1 (log scale)",
+          "type": "log",
+          "tickFormat": ",.0f",
+          "grid": true
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "month",
+            "y": "growth_of_1",
+            "stroke": "#1d4ed8",
+            "strokeWidth": 1.5,
+            "tip": true
+          }
+        ]
+      }
+    }
+  ]
 }
