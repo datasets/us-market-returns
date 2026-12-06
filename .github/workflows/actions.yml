@@ -20,6 +20,8 @@ jobs:
         run: make
       - name: Validate
         run: make validate
+      - uses: datasets/datapressr/.github/actions/data-gate@main
+
       - name: Commit and Push
         run: |
           git config --global user.name "GitHub Action"
