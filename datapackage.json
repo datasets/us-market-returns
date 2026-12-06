@@ -1,5 +1,9 @@
 {
-  "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
   "name": "us-market-returns",
   "title": "US Stock Market Historical Returns, Monthly since 1926 (Total Return, Fama-French)",
   "description": "Monthly total return of the whole US stock market from July 1926 to the latest month, dividends included, with the growth of $1 invested in 1926 and an annual table. Over the full period the market returned about 10% a year. The market return is the value-weighted return of US common stocks listed on the NYSE, AMEX and NASDAQ (CRSP data). Also includes the one-month Treasury bill rate, the equity premium (market minus T-bills), and the Fama/French size (SMB) and value (HML) factors. Source: Kenneth R. French Data Library.",
