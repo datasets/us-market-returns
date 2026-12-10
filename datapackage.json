@@ -92,7 +92,7 @@
           "month"
         ]
       },
-      "count_of_rows": 1203
+      "count_of_rows": 1204
     },
     {
       "name": "us-market-returns-annual",
@@ -144,9 +144,9 @@
   ],
   "temporal": {
     "start": "1926-07",
-    "end": "2026-09"
+    "end": "2026-10"
   },
-  "crsp_vintage": "2026-09",
+  "crsp_vintage": "2026-10",
   "related": [
     {
       "title": "S&P 500 Index Data including Dividend, Earnings and P/E Ratio",
