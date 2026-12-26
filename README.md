@@ -2,7 +2,7 @@
 
 Historical total return of the whole US stock market, every month since July 1926, with dividends included. Also the one-month Treasury bill rate, the growth of $1 invested in 1926, an annual table, and the Fama/French size and value factors. Updated monthly from the Kenneth R. French Data Library.
 
-**$1 invested in the US stock market in July 1926 grew to about $19,567 by September 2026, about 10.4% a year** (dividends reinvested, before inflation, taxes and costs). The same $1 in one-month Treasury bills grew to about $26, or 3.3% a year. Figures are from the 2026-09 release and change as new months are added.
+**$1 invested in the US stock market in July 1926 grew to about $19,400 by October 2026, about 10.3% a year** (dividends reinvested, before inflation, taxes and costs). The same $1 in one-month Treasury bills grew to about $26, or 3.3% a year. Figures are from the October 2026 release and change as new months are added.
 
 ## Data
 
@@ -53,10 +53,10 @@ r = df.loc["1926-07":"2000-12", "market_return"] / 100
 print((1 + r).prod() ** (12 / len(r)) - 1)
 ```
 
-Excel or Google Sheets: download the CSV and open it. With monthly returns in column B (rows 2 to 1204), the annualised return is
+Excel or Google Sheets: download the CSV and open it. With monthly returns in column B, starting in row 2, the annualised return is
 
 ```
-=PRODUCT(1+B2:B1204/100)^(12/COUNT(B2:B1204))-1
+=PRODUCT(1+B2:B2000/100)^(12/COUNT(B2:B2000))-1
 ```
 
 (in older Excel, confirm with Ctrl+Shift+Enter).
