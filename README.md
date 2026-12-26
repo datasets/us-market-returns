@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/us-market-returns"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Historical total return of the whole US stock market, every month since July 1926, with dividends included. Also the one-month Treasury bill rate, the growth of $1 invested in 1926, an annual table, and the Fama/French size and value factors. Updated monthly from the Kenneth R. French Data Library.
+Historical total return of the US stock market, every month since July 1926, with dividends included. Also the one-month Treasury bill rate, the growth of $1 invested in 1926, an annual table, and the Fama/French size and value factors. Updated monthly from the Kenneth R. French Data Library.
 
 **$1 invested in the US stock market in July 1926 grew to about $19,400 by October 2026, about 10.3% a year** (dividends reinvested, before inflation, taxes and costs). The same $1 in one-month Treasury bills grew to about $26, or 3.3% a year. Figures are from the October 2026 release and change as new months are added.
 
@@ -28,7 +28,7 @@ One row per calendar year from 1927, as published by the source (monthly returns
 
 ### What "the market" is
 
-The market return is the value-weighted return of all CRSP firms incorporated in the US and listed on the NYSE, AMEX or NASDAQ that have a CRSP share code of 10 or 11 (ordinary common shares), as defined by the source. It is a whole-market series, not an index provider's index, and not returns for individual stocks. Stock-level returns come from CRSP, which is licensed (most universities have it through WRDS).
+The market return is the value-weighted return of all CRSP firms incorporated in the US and listed on the NYSE, AMEX or NASDAQ that have a CRSP share code of 10 or 11 (ordinary common shares), as defined by the source. It covers the listed market as a whole, but not on the same footing throughout: CRSP's file for 1926 to 1962 was [built from New York Stock Exchange shares](https://en.wikipedia.org/wiki/Center_for_Research_in_Security_Prices), and NASDAQ only opened in 1971, so the early decades leave out shares traded elsewhere. It is not an index provider's index, and not returns for individual stocks. Stock-level returns come from CRSP, which is licensed (most universities have it through WRDS).
 
 The one-month T-bill rate is from Ibbotson Associates until May 2024 and from the ICE BofA US 1-Month Treasury Bill Index from June 2024.
 

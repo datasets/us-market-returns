@@ -6,7 +6,7 @@
   },
   "name": "us-market-returns",
   "title": "US Stock Market Historical Returns, Monthly since 1926 (Total Return, Fama-French)",
-  "description": "The US stock market has returned about 10% a year since 1926, dividends included. Monthly total return of the whole US stock market from July 1926 to the latest month, dividends included, with the growth of $1 invested in 1926 and an annual table. The market return is the value-weighted return of US common stocks listed on the NYSE, AMEX and NASDAQ (CRSP data). Also includes the one-month Treasury bill rate, the equity premium (market minus T-bills), and the Fama/French size (SMB) and value (HML) factors. Source: Kenneth R. French Data Library.",
+  "description": "The US stock market has returned about 10% a year since 1926, dividends included. Monthly total return of the US stock market from July 1926 to the latest month, dividends included, with the growth of $1 invested in 1926 and an annual table. The market return is the value-weighted return of US common stocks listed on the NYSE, AMEX and NASDAQ (CRSP data; the early decades cover New York Stock Exchange shares only). Also includes the one-month Treasury bill rate, the equity premium (market minus T-bills), and the Fama/French size (SMB) and value (HML) factors. Source: Kenneth R. French Data Library.",
   "homepage": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
   "collection": "economic-data",
   "profile": "data-package",
@@ -162,7 +162,7 @@
     {
       "name": "growth-of-1-dollar",
       "title": "Growth of $1 invested in the US stock market since 1926",
-      "description": "Value of $1 invested in the whole US stock market at the start of July 1926, with dividends reinvested, before inflation and costs. Log scale: a straight line means a steady rate of return. The 1929–32 crash, 1973–74, 2000–02 and 2008 show as dips.",
+      "description": "Value of $1 invested in the US stock market at the start of July 1926, with dividends reinvested, before inflation and costs. Log scale: a straight line means a steady rate of return. The 1929–32 crash, 1973–74, 2000–02 and 2008 show as dips.",
       "resources": [
         "us-market-returns-monthly"
       ],
