@@ -160,6 +160,298 @@
   ],
   "views": [
     {
+      "name": "annual-returns",
+      "title": "US shares return about 10% a year on average, yet hardly any year does",
+      "description": "Each square is one full year, 1927 to 2025, stacked by that year's return with dividends. Orange: the six years that came in between 8% and 12%.",
+      "resources": [
+        "us-market-returns-annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "titleFontWeight": "normal",
+            "labelColor": "#4b5563",
+            "titleColor": "#4b5563",
+            "gridColor": "#e5e7eb",
+            "domainColor": "#d1d5db",
+            "tickColor": "#d1d5db"
+          }
+        },
+        "transform": [
+          {
+            "calculate": "isDate(datum['year']) ? year(toNumber(datum['year']) + 50000000) : toNumber(datum['year'])",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.market_return)",
+            "as": "r"
+          },
+          {
+            "calculate": "floor(datum.r / 4) * 4",
+            "as": "b0"
+          },
+          {
+            "calculate": "datum.b0 + 4",
+            "as": "b1"
+          },
+          {
+            "calculate": "datum.b0 == 8 ? 'mid' : datum.r < 0 ? 'down' : 'up'",
+            "as": "k"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "n1"
+              }
+            ],
+            "groupby": [
+              "b0"
+            ],
+            "sort": [
+              {
+                "field": "yr"
+              }
+            ]
+          },
+          {
+            "calculate": "datum.n1 - 1",
+            "as": "n0"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "stroke": "white",
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "x": {
+                "field": "b0",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    -46,
+                    59
+                  ],
+                  "nice": false
+                },
+                "axis": {
+                  "title": "Return that year",
+                  "values": [
+                    -40,
+                    -20,
+                    0,
+                    20,
+                    40
+                  ],
+                  "labelExpr": "(datum.value > 0 ? '+' : '') + datum.value + '%'",
+                  "grid": false
+                }
+              },
+              "x2": {
+                "field": "b1"
+              },
+              "y": {
+                "field": "n0",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domain": [
+                    0,
+                    13
+                  ],
+                  "nice": false
+                }
+              },
+              "y2": {
+                "field": "n1"
+              },
+              "color": {
+                "field": "k",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "mid",
+                    "down",
+                    "up"
+                  ],
+                  "range": [
+                    "#f97316",
+                    "#111827",
+                    "#9ca3af"
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "format": "d",
+                  "title": "Year"
+                },
+                {
+                  "field": "r",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "Return (%)"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.k == 'mid'"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "count",
+                    "as": "c"
+                  },
+                  {
+                    "op": "max",
+                    "field": "n1",
+                    "as": "top"
+                  }
+                ],
+                "groupby": [
+                  "b0"
+                ]
+              },
+              {
+                "calculate": "'8% to 12%: ' + datum.c + ' years'",
+                "as": "t"
+              },
+              {
+                "calculate": "datum.b0 + 2",
+                "as": "x"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#f97316",
+              "baseline": "bottom",
+              "dy": -3
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "datum": 12
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.k == 'mid'"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "max",
+                    "field": "n1",
+                    "as": "top"
+                  }
+                ],
+                "groupby": [
+                  "b0"
+                ]
+              },
+              {
+                "calculate": "datum.b0 + 2",
+                "as": "x"
+              }
+            ],
+            "mark": {
+              "type": "rule",
+              "color": "#f97316",
+              "strokeWidth": 1.5
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "top",
+                "type": "quantitative"
+              },
+              "y2": {
+                "datum": 12
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.k == 'down'"
+              },
+              {
+                "aggregate": [
+                  {
+                    "op": "count",
+                    "as": "c"
+                  }
+                ]
+              },
+              {
+                "calculate": "['Shares fell in', datum.c + ' years']",
+                "as": "t"
+              },
+              {
+                "calculate": "-30",
+                "as": "x"
+              },
+              {
+                "calculate": "5",
+                "as": "y"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "lineHeight": 15
+            },
+            "encoding": {
+              "x": {
+                "field": "x",
+                "type": "quantitative"
+              },
+              "y": {
+                "field": "y",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "t"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "name": "growth-of-1-dollar",
       "title": "Growth of $1 invested in the US stock market since 1926",
       "description": "Value of $1 invested in the US stock market at the start of July 1926, with dividends reinvested, before inflation and costs. Log scale: a straight line means a steady rate of return. The 1929–32 crash, 1973–74, 2000–02 and 2008 show as dips.",
