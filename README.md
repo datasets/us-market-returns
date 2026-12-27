@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/us-market-returns"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Historical total return of the US stock market, every month since July 1926, with dividends included. Also the one-month Treasury bill rate, the growth of $1 invested in 1926, an annual table, and the Fama/French size and value factors. Updated monthly from the Kenneth R. French Data Library.
+US shares have returned about 10% a year since 1926, yet only six of the 99 years to 2025 came in between 8% and 12%. Total return of the US stock market, every month since July 1926, with dividends included. Also the one-month Treasury bill rate, the growth of $1 invested in 1926, an annual table, and the Fama/French size and value factors. Updated monthly from the Kenneth R. French Data Library.
 
 **$1 invested in the US stock market in July 1926 grew to about $19,400 by October 2026, about 10.3% a year** (dividends reinvested, before inflation, taxes and costs). The same $1 in one-month Treasury bills grew to about $26, or 3.3% a year. Figures are from the October 2026 release and change as new months are added.
 
